@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>English Janala</title>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="./css/all.min.css" />
+    <!-- Tailwind CSS and daisyUI CDN Link -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+      .active {
+        background: #422ad5;
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Start Header Section Here -->
+
+    <header class="bg-[#F8F8F8]">
+      <div class="navbar bg-base-100 shadow-sm">
+        <div class="flex-1">
+          <a
+            class="btn btn-ghost text-xl hover:bg-[#fff] border-none hover:shadow-none"
+          >
+            <div class="flex gap-1 items-center text-xl">
+              <h3>English</h3>
+              <img src="./assets/logo.png" alt="logo" />
+              <h3>জানালা</h3>
+            </div>
+          </a>
+        </div>
+        <div class="flex-none">
+          <ul class="menu menu-horizontal px-1 flex gap-5">
+            <li id="nav-faq-btn">
+              <a
+                href="#faq-section"
+                class="text-xl text-[#422AD5] border border-[#422AD5] hover:text-[#fff] hover:bg-[#422AD5]"
+              >
+                <i class="fa-solid fa-question text-sm"></i>
+                FAQ
+              </a>
+            </li>
+            <li id="nav-learn-btn">
+              <a
+                href="#learn-section"
+                class="text-xl text-[#422AD5] border border-[#422AD5] hover:text-[#fff] hover:bg-[#422AD5]"
+              >
+                <i class="fa-solid fa-book-open text-sm"></i>
+                Learn
+              </a>
+            </li>
+            <li id="nav-logout-btn">
+              <a
+                class="text-xl text-[#422AD5] border border-[#422AD5] hover:text-[#fff] hover:bg-[#422AD5]"
+              >
+                <i class="fa-solid fa-right-from-bracket text-sm"></i>
+                Logout
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- Ends Header Section Here -->
+
+    <main>
+      <!-- Start Banner Section Here -->
+
+      <section id="banner-section" class="container mx-auto py-12">
+        <div class="flex justify-between items-center">
+          <div>
+            <h1 class="text-4xl font-bold">
+              <span class="text-[#00BCFF]">English</span> is Easy
+            </h1>
+            <p class="mt-3 text-[#18181B]">
+              আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন অথবা
+              <br />
+              আপনার দক্ষতা বাড়াতে চান, আমাদের Interactive Lessons আপনাকে নিয়ে<br />
+              যাবে অন্য একটি Level এ
+            </p>
+
+            <form action="" class="mt-5">
+              <fieldset class="fieldset w-xs p-4 rounded-box">
+                <input
+                  id="name-input"
+                  type="text"
+                  class="input"
+                  placeholder="Enter Your Name"
+                />
+                <input
+                  id="password"
+                  type="password"
+                  class="input"
+                  placeholder="Login Code [123456]"
+                />
+
+                <button
+                  id="Login-btn"
+                  class="btn btn-neutral w-[150px] mt-4 bg-[#422AD5] border-[#3D26C7]"
+                >
+                  Get Started
+                </button>
+              </fieldset>
+            </form>
+          </div>
+          <div class="w-5/12">
+            <img src="./assets/hero-student.png" alt="hero-student" class="" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Ends Banner Section Here -->
+
+      <!-- Start Learn Vocabularies Section Here -->
+      <section id="learn-section" class="py-10 container mx-auto">
+        <h2 class="text-3xl font-bold text-center">
+          <span class="text-[#00BCFF]">Let's</span> Learn Vocabularies
+        </h2>
+        <div
+          id="lesson-btn-container"
+          class="mt-5 flex justify-center items-center gap-3"
+        ></div>
+        <div id="static-lesson" class="py-16 bg-[#F8F8F8] mt-10">
+          <p class="text-center text-sm">আপনি এখনো কোন Lesson Select করেন নি</p>
+          <h2 class="text-center text-2xl font-bold mt-3">
+            একটি Lesson Select করুন।
+          </h2>
+        </div>
+        <div id="no-lesson-content" class="py-16 bg-[#F8F8F8] mt-10">
+          <img src="./assets/alert-error.png" alt="" class="mx-auto"/>
+          <p class="text-center text-sm">এই Lesson এ এখনো কোন Vocabulary যুক্ত করা হয়নি।</p>
+          <h2 class="text-center text-2xl font-bold mt-3">
+            নেক্সট Lesson এ যান
+          </h2>
+        </div>
+
+        <div id="lesson-container" class="grid grid-cols-3 gap-5 items-center bg-[#f8f8f8] p-5 mt-10">
+
+        </div>
+
+      </section>
+      <!-- Ends Learn Vocabularies Section Here -->
+
+      <!-- Start FAQ Section Here -->
+      <section id="faq-section" class="py-10 container mx-auto">
+        <h2 class="text-3xl font-bold text-center">
+          <span class="text-[#00BCFF]">Frequently</span> Asked Questions
+        </h2>
+        <div class="mt-6 flex flex-col gap-3">
+          <div
+            class="collapse collapse-plus bg-base-100 border border-base-300 bg-[#F8F8F8]"
+          >
+            <input type="radio" name="my-accordion-3" checked="checked" />
+            <div class="collapse-title font-semibold">
+              How can I start learning English on this website?
+            </div>
+            <div class="collapse-content text-base">
+              <ol>
+                <li>
+                  1. Practice Conversations – We can have casual or formal chats
+                  to improve your speaking and writing skills.
+                </li>
+                <li>
+                  2. Grammar & Vocabulary – I can explain grammar rules and
+                  introduce new words with examples.
+                </li>
+                <li>
+                  3. Pronunciation Help – If you type words phonetically, I can
+                  correct them for you.
+                </li>
+                <li>
+                  4. improve your writing. Quizzes & Exercises – I can create
+                  exercises to test your skills.
+                </li>
+                <li>
+                  5. Reading & Writing – I can provide short texts for reading
+                  practice and help you.
+                </li>
+              </ol>
+            </div>
+          </div>
+          <div
+            class="collapse collapse-plus bg-base-100 border border-base-300 bg-[#F8F8F8]"
+          >
+            <input type="radio" name="my-accordion-3" />
+            <div class="collapse-title font-semibold">
+              Is this website free to use?
+            </div>
+            <div class="collapse-content text-base">
+              <p>Yes, This website is free to use.</p>
+            </div>
+          </div>
+          <div
+            class="collapse collapse-plus bg-base-100 border border-base-300 bg-[#F8F8F8]"
+          >
+            <input type="radio" name="my-accordion-3" />
+            <div class="collapse-title font-semibold">
+              3. Do I need to create an account?
+            </div>
+            <div class="collapse-content text-base">
+              yes, you can create an account for free on this website.
+            </div>
+          </div>
+          <div
+            class="collapse collapse-plus bg-base-100 border border-base-300 bg-[#F8F8F8]"
+          >
+            <input type="radio" name="my-accordion-3" />
+            <div class="collapse-title font-semibold">
+              4. How can I build my English vocabulary?
+            </div>
+            <div class="collapse-content text-base">
+              Building your English vocabulary takes time and practice, but here
+              are some effective ways to do it:
+              <ul>
+                <li>
+                  <p>
+                    1. Read books, news articles, or blogs in English. Start
+                    with simple texts and gradually move to advanced materials.
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    Learn a Few Words Daily Aim to learn 5-10 new words each
+                    day. Use apps like Anki or Quizlet for flashcards.
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    Use New Words in Sentences Write sentences with the new
+                    words to remember them better. Example: If you learn
+                    “enthusiastic,” you can write, “I am enthusiastic about
+                    learning English.
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    Practice Conversations Try speaking or writing in English
+                    daily. You can chat with me to practice using new words.
+                  </p>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div
+            class="collapse collapse-plus bg-base-100 border border-base-300 bg-[#F8F8F8]"
+          >
+            <input type="radio" name="my-accordion-3" />
+            <div class="collapse-title font-semibold">
+              5. Do you offer certificates for completed courses?
+            </div>
+            <div class="collapse-content text-base">
+              <p>Yes, you complete courses. Then you get the certificates.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Ends FAQ Section Here -->
+
+      <!-- Start Footer Section Here -->
+      <footer class="container py-10 mx-auto border-t-2 border-[#f8f8f8]">
+        <div class="flex justify-between items-end">
+          <div>
+            <div class="flex-1">
+              <a
+                class="btn btn-ghost text-xl hover:bg-[#fff] border-none hover:shadow-none"
+              >
+                <div class="flex gap-1 items-center text-lg">
+                  <h3>English</h3>
+                  <img src="./assets/logo.png" alt="logo" />
+                  <h3>জানালা</h3>
+                </div>
+              </a>
+            </div>
+            <h3 class="ml-4 mt-3 text-xl font-bold">ইংরেজি শিখুন সহজে</h3>
+            <p class="ml-4 mt-3 font-semibold">
+              Providing ED-Tech Applications since 2025
+            </p>
+          </div>
+          <div>
+            <h3>Follow us</h3>
+            <ul class="flex items-center gap-3 mt-3">
+              <li>
+                <a class="text-2xl" href="#"
+                  ><i class="fa-brands fa-facebook"></i
+                ></a>
+              </li>
+              <li>
+                <a class="text-2xl" href="#"
+                  ><i class="fa-brands fa-youtube"></i
+                ></a>
+              </li>
+              <li>
+                <a class="text-2xl" href="#"
+                  ><i class="fa-brands fa-instagram"></i
+                ></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </footer>
+      <!-- Ends Footer Section Here -->
+    </main>
+
+    <!-- Font Awesome -->
+    <script src="./script/all.min.js"></script>
+    <!-- Javascript FIle Link -->
+    <script src="./script/main.js"></script>
+  </body>
+</html>

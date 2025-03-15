@@ -17,11 +17,10 @@ document
 
     if (nameInput.length >= 1) {
       if (password === "123456") {
-
         Swal.fire({
           title: "Good job!",
           text: "You are logged In!",
-          icon: "success"
+          icon: "success",
         });
 
         bannerContainer.style.display = "none";
@@ -30,20 +29,27 @@ document
           hide[i].style.display = "block";
         }
       } else {
-        alert("Incorrect Password");
+        Swal.fire({
+          title: "Good job!",
+          text: "Incorrect Password",
+          icon: "success",
+        });
       }
     } else {
-      alert("Please Enter Your Name:");
+      Swal.fire({
+        title: "Good job!",
+        text: "Please Enter Your Name",
+        icon: "success",
+      });
     }
   });
 
 // Logout Button
-document.getElementById("nav-logout-btn").addEventListener("click", (event) => {
-
+document.getElementById("nav-logout-btn").addEventListener("click", () => {
   Swal.fire({
-    title: "Good job!",
+    title: "If you want to learn, come again!",
     text: "You are logged out!",
-    icon: "success"
+    icon: "success",
   });
 
   const bannerContainer = document.getElementById("banner-section");
@@ -75,20 +81,21 @@ const displayButtons = (data) => {
 
     div.innerHTML = `
         <button onclick="loadLevelNo('${element.level_no}')"
-        class="buttons rounded-lg py-2 px-3 border border-[#422AD5] text-[#422AD5] font-semibold cursor-pointer">
-            <i class="fa-solid fa-book-open"></i>
+        class="buttons rounded-lg py-2 px-3 border-2 border-[#422AD5] text-[#422AD5] font-semibold cursor-pointer">
+            <span><i class="fa-solid fa-book-open"></i></span>
             lesson - ${(count += 1)}
         </button>
       `;
 
     lessonBtnsContainer.appendChild(div);
   });
+
   const buttons = document.querySelectorAll(".buttons");
   for (let btn of buttons) {
     btn.addEventListener("click", function (event) {
       buttons.forEach((button) => button.classList.remove("active"));
 
-      event.target.classList.add("active");
+      event.currentTarget.classList.add("active");
     });
   }
 };
@@ -122,54 +129,58 @@ const showBtnsContent = (data) => {
   const lessonContainer = document.getElementById("lesson-container");
 
   lessonContainer.innerHTML = "";
-  lessonContainer.style.paddingTop = "20px";
-  lessonContainer.style.paddingLeft = "20px";
-  lessonContainer.style.paddingBottom = "20px";
   data.forEach((element) => {
     const div = document.createElement("div");
 
     let words = "";
 
-    if (
-      element.meaning === undefined ||
-      element.pronunciation === null ||
-      element.meaning === null ||
-      element.pronunciation === undefined
-    ) {
+    if (element.meaning === undefined || element.meaning === null) {
       words = "data not found";
     } else {
-      words = `${element.meaning} / ${element.pronunciation}`;
+      words = `${element.meaning}`;
+    }
+    let words2 = "";
+
+    if (element.pronunciation === undefined || element.pronunciation === null) {
+      words2 = "data not found";
+    } else {
+      words2 = `${element.pronunciation}`;
     }
 
     div.innerHTML = `
-        <div>
-            <div class="card bg-base-100 w-96 shadow-sm">
-            <div class="card-body text-center">
-                <h2 class="card-title mx-auto text-3xl text-[#000]">
-                ${element.word}
-                </h2>
-                <p class="text-[#000] mt-3 text-lg font-bold">
-                    Meaning / pronunciation
-                </p>
-                <p class="text-[#18181B60] mt-3 text-lg font-bold">
-                  ${words}
-                </p>
+      <div class="m-5">
+        <div class="card bg-base-100 shadow-sm">
+          <div class="card-body text-center">
+            <h2 class="card-title mx-auto text-3xl text-[#000]">${element.word}</h2>
+            <p class="text-[#000] mt-3 text-lg font-bold">Meaning / pronunciation</p>
+            <p class="text-[#18181B60] mt-3 text-lg font-bold">"${words} / ${words2}"</p>
 
-                <div class="card-actions justify-between mt-3">
-                <div onclick="loadWordDetails('${
-                  element.id
-                }')" class="badge badge-outline bg-[#1A91FF1A]">
-                    <i class="text-[#374957] fa-solid fa-circle-info"></i>
-                </div>
-                <div class="badge badge-outline bg-[#1A91FF1A]"><i class="text-[#374957] fa-solid fa-volume-high"></i></div>
-                </div>
+            <div class="card-actions justify-between mt-3">
+              <div
+                onclick="loadWordDetails('${element.id}')"
+                class="badge badge-outline bg-[#1A91FF1A]"
+              >
+                <i class="text-[#374957] fa-solid fa-circle-info"></i>
+              </div>
+              <div onclick="pronounceWord('${element.word}')" class="badge badge-outline bg-[#1A91FF1A]">
+                <i class="text-[#374957] fa-solid fa-volume-high"></i>
+              </div>
             </div>
+          </div>
         </div>
-        </div>
+      </div>
     `;
     lessonContainer.appendChild(div);
   });
 };
+
+// Voice Function
+
+function pronounceWord(word) {
+  const utterance = new SpeechSynthesisUtterance(word);
+  utterance.lang = "en-EN"; // English
+  window.speechSynthesis.speak(utterance);
+}
 
 // Show Modal
 
@@ -186,12 +197,20 @@ const showWordDetails = (data) => {
   document.getElementById("word_details").showModal();
   const detailsContainer = document.getElementById("details-container");
 
-  let words = "";
+  let mean = "Data Not Found";
 
+  if (data.meaning === undefined || data.meaning === null) {
+    mean = data.meaning;
+  }
+
+  let words = "Data Not Found";
   if (data.synonyms.length > 0) {
-    words = data.synonyms.join(" / ");
-  }else{
-    words= "Data Not Found";
+    words = data.synonyms
+      .map(
+        (word) =>
+          `<span class="py-1 px-4 bg-[#EDF7FF] rounded-md mr-2">${word}</span>`
+      )
+      .join("");
   }
 
   detailsContainer.innerHTML = `
@@ -200,7 +219,7 @@ const showWordDetails = (data) => {
       ${data.word} (<i class="fa-solid fa-microphone-lines"></i>) ${data.pronunciation}
       </h2>
       <h3 class="mt-5 text-2xl text-[#000] font-semibold">Meaning</h3>
-      <p class="mt-2 text-xl text-[#000] font-semibold">${data.meaning}</p>
+      <p class="mt-2 text-xl text-[#000] font-semibold">${mean}</p>
       <h3 class="mt-5 text-2xl text-[#000] font-semibold">Example</h3>
       <p class="mt-2 text-xl text-[#000]">${data.sentence}</p>
       <h3 class="mt-5 text-2xl text-[#000] font-medium">সমার্থক শব্দ গুলো</h3>

@@ -69,6 +69,15 @@ const displayButtons = (data) => {
 
     lessonBtnsContainer.appendChild(div);
   });
+  const buttons=document.querySelectorAll(".buttons");
+  for(let btn of buttons){
+    btn.addEventListener("click",function(event){
+      
+      buttons.forEach(button => button.classList.remove("active"))
+
+      event.target.classList.add("active");
+    })
+  }
 };
 
 // generate level no fetch

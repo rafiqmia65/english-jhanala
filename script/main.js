@@ -17,6 +17,13 @@ document
 
     if (nameInput.length >= 1) {
       if (password === "123456") {
+
+        Swal.fire({
+          title: "Good job!",
+          text: "You are logged In!",
+          icon: "success"
+        });
+
         bannerContainer.style.display = "none";
 
         for (let i = 0; i < hide.length; i++) {
@@ -30,8 +37,15 @@ document
     }
   });
 
-//
+// Logout Button
 document.getElementById("nav-logout-btn").addEventListener("click", (event) => {
+
+  Swal.fire({
+    title: "Good job!",
+    text: "You are logged out!",
+    icon: "success"
+  });
+
   const bannerContainer = document.getElementById("banner-section");
   bannerContainer.style.display = "block";
 
@@ -69,18 +83,18 @@ const displayButtons = (data) => {
 
     lessonBtnsContainer.appendChild(div);
   });
-  const buttons=document.querySelectorAll(".buttons");
-  for(let btn of buttons){
-    btn.addEventListener("click",function(event){
-      
-      buttons.forEach(button => button.classList.remove("active"))
+  const buttons = document.querySelectorAll(".buttons");
+  for (let btn of buttons) {
+    btn.addEventListener("click", function (event) {
+      buttons.forEach((button) => button.classList.remove("active"));
 
       event.target.classList.add("active");
-    })
+    });
   }
 };
 
-// generate level no fetch
+// generate level number fetch
+
 const loadLevelNo = async (id) => {
   loadingSpinnerShow("loader");
   const response = await fetch(
@@ -113,6 +127,20 @@ const showBtnsContent = (data) => {
   lessonContainer.style.paddingBottom = "20px";
   data.forEach((element) => {
     const div = document.createElement("div");
+
+    let words = "";
+
+    if (
+      element.meaning === undefined ||
+      element.pronunciation === null ||
+      element.meaning === null ||
+      element.pronunciation === undefined
+    ) {
+      words = "data not found";
+    } else {
+      words = `${element.meaning} / ${element.pronunciation}`;
+    }
+
     div.innerHTML = `
         <div>
             <div class="card bg-base-100 w-96 shadow-sm">
@@ -124,11 +152,13 @@ const showBtnsContent = (data) => {
                     Meaning / pronunciation
                 </p>
                 <p class="text-[#18181B60] mt-3 text-lg font-bold">
-                    ${element.meaning} / ${element.pronunciation}
+                  ${words}
                 </p>
 
                 <div class="card-actions justify-between mt-3">
-                <div onclick="loadWordDetails('${element.id}')" class="badge badge-outline bg-[#1A91FF1A]">
+                <div onclick="loadWordDetails('${
+                  element.id
+                }')" class="badge badge-outline bg-[#1A91FF1A]">
                     <i class="text-[#374957] fa-solid fa-circle-info"></i>
                 </div>
                 <div class="badge badge-outline bg-[#1A91FF1A]"><i class="text-[#374957] fa-solid fa-volume-high"></i></div>
@@ -156,6 +186,14 @@ const showWordDetails = (data) => {
   document.getElementById("word_details").showModal();
   const detailsContainer = document.getElementById("details-container");
 
+  let words = "";
+
+  if (data.synonyms.length > 0) {
+    words = data.synonyms.join(" / ");
+  }else{
+    words= "Data Not Found";
+  }
+
   detailsContainer.innerHTML = `
     <div>
       <h2 class="text-4xl text-[#000] font-bold">
@@ -167,9 +205,7 @@ const showWordDetails = (data) => {
       <p class="mt-2 text-xl text-[#000]">${data.sentence}</p>
       <h3 class="mt-5 text-2xl text-[#000] font-medium">সমার্থক শব্দ গুলো</h3>
       <p class="mt-4 text-xl text-[#000]">
-        <span class="bg-[#D7E4EF] border border-[#D7E4EF] py-1 px-3 rounded">${data.synonyms[0]}</span>
-        <span class="bg-[#D7E4EF] border border-[#D7E4EF] py-1 px-3 rounded">${data.synonyms[1]}</span>
-        <span class="bg-[#D7E4EF] border border-[#D7E4EF] py-1 px-3 rounded">${data.synonyms[3]}</span>
+        ${words}
       </p>
     </div>
   `;

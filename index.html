@@ -23,8 +23,8 @@
   <body>
     <!-- Start Header Section Here -->
 
-    <header class="bg-[#F8F8F8]">
-      <div class="navbar bg-base-100 shadow-sm">
+    <header class="bg-[#F8F8F8] hide">
+      <div class="navbar bg-base-100 shadow-sm fixed z-50  border-b-2 border-[#18181B]">
         <div class="flex-1">
           <a
             class="btn btn-ghost text-xl hover:bg-[#fff] border-none hover:shadow-none"
@@ -88,7 +88,7 @@
             </p>
 
             <form action="" class="mt-5">
-              <fieldset class="fieldset w-xs p-4 rounded-box">
+              <fieldset class="fieldset w-xs p-4 pl-0 rounded-box">
                 <input
                   id="name-input"
                   type="text"
@@ -120,7 +120,7 @@
       <!-- Ends Banner Section Here -->
 
       <!-- Start Learn Vocabularies Section Here -->
-      <section id="learn-section" class="py-10 container mx-auto">
+      <section id="learn-section" class="py-10 container mx-auto hide">
         <h2 class="text-3xl font-bold text-center">
           <span class="text-[#00BCFF]">Let's</span> Learn Vocabularies
         </h2>
@@ -128,6 +128,18 @@
           id="lesson-btn-container"
           class="mt-5 flex justify-center items-center gap-3"
         ></div>
+        <div id="loader" class="text-center mt-16">
+          <span class="loading loading-bars loading-xs"></span>
+          <span class="loading loading-bars loading-sm"></span>
+          <span class="loading loading-bars loading-md"></span>
+          <span class="loading loading-bars loading-lg"></span>
+          <span class="loading loading-bars loading-xl"></span>
+          <span class="loading loading-bars loading-xs"></span>
+          <span class="loading loading-bars loading-sm"></span>
+          <span class="loading loading-bars loading-md"></span>
+          <span class="loading loading-bars loading-lg"></span>
+          <span class="loading loading-bars loading-xl"></span>
+        </div>
         <div id="static-lesson" class="py-16 bg-[#F8F8F8] mt-10">
           <p class="text-center text-sm">আপনি এখনো কোন Lesson Select করেন নি</p>
           <h2 class="text-center text-2xl font-bold mt-3">
@@ -135,22 +147,41 @@
           </h2>
         </div>
         <div id="no-lesson-content" class="py-16 bg-[#F8F8F8] mt-10">
-          <img src="./assets/alert-error.png" alt="" class="mx-auto"/>
-          <p class="text-center text-sm">এই Lesson এ এখনো কোন Vocabulary যুক্ত করা হয়নি।</p>
+          <img src="./assets/alert-error.png" alt="" class="mx-auto" />
+          <p class="text-center text-sm">
+            এই Lesson এ এখনো কোন Vocabulary যুক্ত করা হয়নি।
+          </p>
           <h2 class="text-center text-2xl font-bold mt-3">
             নেক্সট Lesson এ যান
           </h2>
         </div>
 
-        <div id="lesson-container" class="grid grid-cols-3 gap-5 items-center bg-[#f8f8f8] p-5 mt-10">
+        <div
+          id="lesson-container"
+          class="grid grid-cols-3 gap-5 items-center mt-10 bg-[#f8f8f8]"
+        ></div>
 
-        </div>
+        <!-- Open the modal using ID.showModal() method -->
+        <!-- <button class="btn" onclick="my_modal_1.showModal()">open modal</button> -->
+        <dialog id="word_details" class="modal">
+          <div class="modal-box">
+            <div id="details-container"></div>
 
+            <div class="modal-action flex justify-start">
+              <form method="dialog">
+                <!-- if there is a button in form, it will close the modal -->
+                <button class="btn bg-[#422AD5] text-[#fff] font-normal">
+                  Complete Learning
+                </button>
+              </form>
+            </div>
+          </div>
+        </dialog>
       </section>
       <!-- Ends Learn Vocabularies Section Here -->
 
       <!-- Start FAQ Section Here -->
-      <section id="faq-section" class="py-10 container mx-auto">
+      <section id="faq-section" class="py-10 container mx-auto hide">
         <h2 class="text-3xl font-bold text-center">
           <span class="text-[#00BCFF]">Frequently</span> Asked Questions
         </h2>
@@ -160,30 +191,17 @@
           >
             <input type="radio" name="my-accordion-3" checked="checked" />
             <div class="collapse-title font-semibold">
-              How can I start learning English on this website?
+              1. the difference between var, let, and const
             </div>
             <div class="collapse-content text-base">
               <ol>
-                <li>
-                  1. Practice Conversations – We can have casual or formal chats
-                  to improve your speaking and writing skills.
-                </li>
-                <li>
-                  2. Grammar & Vocabulary – I can explain grammar rules and
-                  introduce new words with examples.
-                </li>
-                <li>
-                  3. Pronunciation Help – If you type words phonetically, I can
-                  correct them for you.
-                </li>
-                <li>
-                  4. improve your writing. Quizzes & Exercises – I can create
-                  exercises to test your skills.
-                </li>
-                <li>
-                  5. Reading & Writing – I can provide short texts for reading
-                  practice and help you.
-                </li>
+                <p>
+                  In JavaScript, var, let, and const are used to declare
+                  variables, but they differ in scope and mutability: var is
+                  function-scoped and can be re-declared and updated, while let
+                  and const are block-scoped, with let allowing updates and
+                  const preventing both updates and re-declarations.
+                </p>
               </ol>
             </div>
           </div>
@@ -192,10 +210,16 @@
           >
             <input type="radio" name="my-accordion-3" />
             <div class="collapse-title font-semibold">
-              Is this website free to use?
+              2. the difference between map(), forEach(), and filter()
             </div>
             <div class="collapse-content text-base">
-              <p>Yes, This website is free to use.</p>
+              <p>
+                forEach() will not return anything. forEach() returns undefined.
+                filter() method will return an array of matching elements else
+                will return an empty array if no matching happens. If you have a
+                requirement to modify the current array and are expecting a
+                modified one, then you should go with map() .
+              </p>
             </div>
           </div>
           <div
@@ -203,10 +227,17 @@
           >
             <input type="radio" name="my-accordion-3" />
             <div class="collapse-title font-semibold">
-              3. Do I need to create an account?
+              3. explain arrow functions and how they are different from regular
+              functions
             </div>
             <div class="collapse-content text-base">
-              yes, you can create an account for free on this website.
+              <p>
+                Arrow functions, introduced in ES6, offer a concise syntax for
+                defining functions in JavaScript, often used for simple
+                operations, while regular functions provide more flexibility and
+                control, especially when needing to use this or arguments in a
+                dynamic context.
+              </p>
             </div>
           </div>
           <div
@@ -214,39 +245,27 @@
           >
             <input type="radio" name="my-accordion-3" />
             <div class="collapse-title font-semibold">
-              4. How can I build my English vocabulary?
+              4. how JavaScript Promises work
             </div>
             <div class="collapse-content text-base">
-              Building your English vocabulary takes time and practice, but here
-              are some effective ways to do it:
-              <ul>
-                <li>
-                  <p>
-                    1. Read books, news articles, or blogs in English. Start
-                    with simple texts and gradually move to advanced materials.
-                  </p>
-                </li>
-                <li>
-                  <p>
-                    Learn a Few Words Daily Aim to learn 5-10 new words each
-                    day. Use apps like Anki or Quizlet for flashcards.
-                  </p>
-                </li>
-                <li>
-                  <p>
-                    Use New Words in Sentences Write sentences with the new
-                    words to remember them better. Example: If you learn
-                    “enthusiastic,” you can write, “I am enthusiastic about
-                    learning English.
-                  </p>
-                </li>
-                <li>
-                  <p>
-                    Practice Conversations Try speaking or writing in English
-                    daily. You can chat with me to practice using new words.
-                  </p>
-                </li>
-              </ul>
+              <p>
+                A Promise in JavaScript is an object that represents the
+                eventual completion or failure of an asynchronous operation. It
+                helps manage asynchronous code execution, avoiding "callback
+                hell." A promise has three states: pending (initial state),
+                fulfilled (operation succeeded), or rejected (operation failed).
+                When a promise is fulfilled, the .then() method is executed, and
+                if it fails, the .catch() method handles the error.
+                Additionally, .finally() runs regardless of success or failure.
+                Promises can be chained to handle multiple asynchronous tasks
+                sequentially. For multiple promises, Promise.all() waits for all
+                to resolve, while Promise.race() returns the first resolved or
+                rejected promise. A cleaner way to work with promises is
+                async/await, which allows writing asynchronous code in a
+                synchronous style. Promises play a crucial role in modern
+                JavaScript, especially in API calls, database queries, and
+                handling real-time events efficiently.
+              </p>
             </div>
           </div>
           <div
@@ -254,60 +273,81 @@
           >
             <input type="radio" name="my-accordion-3" />
             <div class="collapse-title font-semibold">
-              5. Do you offer certificates for completed courses?
+              5. how closures work in JavaScript
             </div>
             <div class="collapse-content text-base">
-              <p>Yes, you complete courses. Then you get the certificates.</p>
+              <p>
+                A closure in JavaScript is a function that retains access to
+                variables from its outer scope even after the outer function has
+                finished executing. This happens because JavaScript functions
+                remember the environment in which they were created. Closures
+                are useful for data privacy, as they allow variables to remain
+                accessible only within a specific function, preventing external
+                modification. They are commonly used in counters, function
+                factories, event listeners, and callbacks, enabling functions to
+                store and manipulate persistent data without using global
+                variables. By leveraging closures, developers can write more
+                efficient, modular, and secure JavaScript code.
+              </p>
             </div>
           </div>
         </div>
       </section>
       <!-- Ends FAQ Section Here -->
-
-      <!-- Start Footer Section Here -->
-      <footer class="container py-10 mx-auto border-t-2 border-[#f8f8f8]">
-        <div class="flex justify-between items-end">
-          <div>
-            <div class="flex-1">
-              <a
-                class="btn btn-ghost text-xl hover:bg-[#fff] border-none hover:shadow-none"
-              >
-                <div class="flex gap-1 items-center text-lg">
-                  <h3>English</h3>
-                  <img src="./assets/logo.png" alt="logo" />
-                  <h3>জানালা</h3>
-                </div>
-              </a>
-            </div>
-            <h3 class="ml-4 mt-3 text-xl font-bold">ইংরেজি শিখুন সহজে</h3>
-            <p class="ml-4 mt-3 font-semibold">
-              Providing ED-Tech Applications since 2025
-            </p>
-          </div>
-          <div>
-            <h3>Follow us</h3>
-            <ul class="flex items-center gap-3 mt-3">
-              <li>
-                <a class="text-2xl" href="#"
-                  ><i class="fa-brands fa-facebook"></i
-                ></a>
-              </li>
-              <li>
-                <a class="text-2xl" href="#"
-                  ><i class="fa-brands fa-youtube"></i
-                ></a>
-              </li>
-              <li>
-                <a class="text-2xl" href="#"
-                  ><i class="fa-brands fa-instagram"></i
-                ></a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </footer>
-      <!-- Ends Footer Section Here -->
     </main>
+
+    <!-- Start Footer Section Here -->
+    <footer class="container py-10 mx-auto border-t-2 border-[#f8f8f8]">
+      <div class="flex justify-between items-end">
+        <div>
+          <div class="flex-1">
+            <a
+              class="btn btn-ghost text-xl hover:bg-[#fff] border-none hover:shadow-none"
+            >
+              <div class="flex gap-1 items-center text-lg">
+                <h3>English</h3>
+                <img src="./assets/logo.png" alt="logo" />
+                <h3>জানালা</h3>
+              </div>
+            </a>
+          </div>
+          <h3 class="ml-4 mt-3 text-xl font-bold">ইংরেজি শিখুন সহজে</h3>
+          <p class="ml-4 mt-3 font-semibold">
+            Providing ED-Tech Applications since 2025
+          </p>
+        </div>
+        <div>
+          <h3>Follow us</h3>
+          <ul class="flex items-center gap-3 mt-3">
+            <li>
+              <a
+                class="text-2xl"
+                href="https://www.facebook.com/"
+                target="_blank"
+                ><i class="fa-brands fa-facebook"></i
+              ></a>
+            </li>
+            <li>
+              <a
+                class="text-2xl"
+                href="https://www.youtube.com/"
+                target="_blank"
+                ><i class="fa-brands fa-youtube"></i
+              ></a>
+            </li>
+            <li>
+              <a
+                class="text-2xl"
+                href="https://www.instagram.com/"
+                target="_blank"
+                ><i class="fa-brands fa-instagram"></i
+              ></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+    <!-- Ends Footer Section Here -->
 
     <!-- Font Awesome -->
     <script src="./script/all.min.js"></script>

@@ -30,16 +30,16 @@ document
         }
       } else {
         Swal.fire({
-          title: "Good job!",
+          title: "Oops!",
           text: "Incorrect Password",
-          icon: "success",
+          icon: "warning",
         });
       }
     } else {
       Swal.fire({
-        title: "Good job!",
+        title: "Oops!",
         text: "Please Enter Your Name",
-        icon: "success",
+        icon: "warning",
       });
     }
   });
@@ -49,7 +49,7 @@ document.getElementById("nav-logout-btn").addEventListener("click", () => {
   Swal.fire({
     title: "If you want to learn, come again!",
     text: "You are logged out!",
-    icon: "success",
+    icon: "error",
   });
 
   const bannerContainer = document.getElementById("banner-section");
@@ -197,12 +197,6 @@ const showWordDetails = (data) => {
   document.getElementById("word_details").showModal();
   const detailsContainer = document.getElementById("details-container");
 
-  let mean = "Data Not Found";
-
-  if (data.meaning === undefined || data.meaning === null) {
-    mean = data.meaning;
-  }
-
   let words = "Data Not Found";
   if (data.synonyms.length > 0) {
     words = data.synonyms
@@ -216,10 +210,19 @@ const showWordDetails = (data) => {
   detailsContainer.innerHTML = `
     <div>
       <h2 class="text-4xl text-[#000] font-bold">
-      ${data.word} (<i class="fa-solid fa-microphone-lines"></i>) ${data.pronunciation}
+      ${data.word} (<i class="fa-solid fa-microphone-lines"></i>) ${
+    data.pronunciation
+  }
       </h2>
       <h3 class="mt-5 text-2xl text-[#000] font-semibold">Meaning</h3>
-      <p class="mt-2 text-xl text-[#000] font-semibold">${mean}</p>
+      <p class="mt-2 text-xl text-[#000] font-semibold">
+      ${
+        data.meaning === null || data.meaning === undefined
+          ? "Meaning not found"
+          : data.meaning
+      }
+      
+      </p>
       <h3 class="mt-5 text-2xl text-[#000] font-semibold">Example</h3>
       <p class="mt-2 text-xl text-[#000]">${data.sentence}</p>
       <h3 class="mt-5 text-2xl text-[#000] font-medium">সমার্থক শব্দ গুলো</h3>
